@@ -10,35 +10,35 @@
     <script type="module" src="./js/utils.js"></script>
    
   </head>
-  <body class="relative">
- 
-   
-   <header  >
-<div class=" mx-auto  border-2px "><img src="/icons/logo-f7862584.svg" alt="logo">
- <div class="flex items-center justify-between bg-white rounded-full shadow-md  hover:shadow-lg transition duration-300">
-<div id="btn" class="flex">
-  <div  class="  px-8 py-2  bg-gray-50 flex items-center justify-center text-xs  rounded-l-2xl shadow-2xl hover hover:text-zinc-500" >add location</div>
-  <div class=" px-8 py-2  bg-gray-50 flex items-center justify-center text-xs  hover:text-zinc-500 ">add guest</div>
+  <body >
+ <header class="w-full md:w-32 lg:w-48 items-center  p-4 md:px-12 bg-white" >
+<div class=" flex  justify-between flex-wrap w-full mb-6 md:mb-0">
+  <div class="w-40 h-18">
+  <img class="w-full" src="/icons/logo-f7862584.svg" alt="logo">
+</div>
+<div id="btn" class="flex lg:justify-between ">
+  <div id="al" class="px-8 py-2 bg-gray-50 flex items-center text-xs hover:text-zinc-500  rounded-l-2xl" >add location</div>
+  <div class="px-8 py-2 bg-gray-50 flex items-center text-xs hover:text-zinc-500">add guest</div>
   <div  class="px-8 py-2  bg-gray-50 flex items-center justify-center  rounded-r-2xl"><img src="/icons/lupa.svg" alt="search " class="w-4 h-4" ></div>
 </div>
-</div>
-<h2 class="text-2xl font-bold flex items-center justify-between">Stays in Finland <span id="conteinerStays" class="text-xs font-bold text-gray-600">12+ stays</span></h2>
-<div class=" bg-gray-500">
-
-<div id="dropdwn" class=" w-full bg-back/50 hidden flex absolute items-start  justify-center z-50 top-0 "  >
-  <div class="flex bg-red-400 shadow-xl w-full  max-w-4-xl p-6 rounded-2xl">
- <input type="text" placeholder="add location" id="lista" class="px-8 py-2  bg-gray-50 flex items-center justify-center text-xs  rounded-l-2xl shadow-2xl text-[#ff695e] hover hover:text-zinc-500" >
-<input type="text" placeholder="add guest" id="btnAddGuest" class="px-8 py-2  bg-blue-700 flex items-center justify-center text-xs rounded-r-2xl text-[#ff695e]  hover:text-zinc-500 ">
-
-
-</div> 
-
-
-</div>
-</div>
-
 
 </header> 
+<div id="sFinland">
+<h2 class="text-2xl font-bold flex items-center justify-between ">Stays in Finland <span id="conteinerStays" class="text-xs font-bold text-gray-600">12+ stays</span></h2>
+</div>
+
+<div id="dropdwn" class="  w-full bg-back/50 hidden flex absolute items-start  justify-center z-50 top-0 "  >
+  <div class="flex bg-gray-300 shadow-xl w-full  max-w-4-xl p-6 rounded-2xl">
+ <input id="lista"  type="text" placeholder="add location"  class="px-8 py-2  bg-gray-50 flex items-center justify-center text-xs  rounded-l-2xl shadow-2xl text-[#ff695e] hover hover:text-zinc-500" >
+<input id="btnAddGuest" type="text" placeholder="add guest" class="px-8 py-2  bg-gray-50 flex items-center justify-center text-xs rounded-r-2xl text-[#ff695e]  hover:text-zinc-500 ">
+<button id="btnBuscar" class="bg-red-400  text-sm text-amber-50 rounded-2xl p-2 y-3">search</button>
+
+</div> 
+</div>
+
+
+
+
    <main >
    <div id="tarjeta" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 h-full w-full">
 </div>

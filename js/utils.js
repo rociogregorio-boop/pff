@@ -5,7 +5,7 @@
  */
 
 import { stays } from "./stays.js";
-
+const tarjeta = document.querySelector("#tarjeta");
 // let continerStays =document.querySelector("#conteinerStays")
 // function mostrarStays(staysArray){
 //     continerStays.innerHTML="";
@@ -15,53 +15,53 @@ import { stays } from "./stays.js";
 //     })
 // }
 
-mostrarLugares();
-const contenedor = document.getElementById("tarjeta");
+// mostrarLugares();
+// const contenedor = document.getElementById("tarjeta");
 
 
-function mostrarLugares() {
-    const contenedor = document.getElementById("tarjeta");
+// function mostrarLugares() {
+//     const contenedor = document.getElementById("tarjeta");
 
-    contenedor.innerHTML = "";
+//     contenedor.innerHTML = "";
 
-    for (let i = 0; i < stays.length; i++) {
+//     for (let i = 0; i < stays.length; i++) {
 
-        const lugar = stays[i];
+//         const lugar = stays[i];
 
-        contenedor.innerHTML += `
-            <div >
+//         contenedor.innerHTML += `
+//             <div >
 
-            <img class="rounded-3xl w-full h-60 object-cover p-4" src="${lugar.photo}" alt="${lugar.title}">
-            <div class="flex justify-between text-xs text-gray-600">
-            <div class="flex items-center gap-2 text-xs text-gray-600">
+//             <img class="rounded-3xl w-full h-60 object-cover p-4" src="${lugar.photo}" alt="${lugar.title}">
+//             <div class="flex justify-between text-xs text-gray-600">
+//             <div class="flex items-center gap-2 text-xs text-gray-600">
 
-             ${lugar.superHost ? 
-            `<span class="border border-black rounded-full px-2 py-1 text-[10px] font-bold">
-            SUPER HOST
-            </span>` 
-            : ""}
-             <p>
-            ${lugar.type} ${lugar.beds ? ". " + lugar.beds + " beds" : ""}
-            </p>
+//              ${lugar.superHost ? 
+//             `<span class="border border-black rounded-full px-2 py-1 text-[10px] font-bold">
+//             SUPER HOST
+//             </span>` 
+//             : ""}
+//              <p>
+//             ${lugar.type} ${lugar.beds ? ". " + lugar.beds + " beds" : ""}
+//             </p>
 
-            </div>
-            <span class="flex items-center gap-1">
-             <img src="/icons/estrella.svg" alt="star" class="w-4 h-4"> ${lugar.rating} </span>
-            </div>
-            <h2 class="text-lg font-bold"> ${lugar.title} </h2> 
+//             </div>
+//             <span class="flex items-center gap-1">
+//              <img src="/icons/estrella.svg" alt="star" class="w-4 h-4"> ${lugar.rating} </span>
+//             </div>
+//             <h2 class="text-lg font-bold"> ${lugar.title} </h2> 
            
-            </div>
+//             </div>
 
-        `;
-    }
-}
+//         `;
+//     }
+// }
 
 
 
 
 let btn=document.querySelector("#btn");
 let busqueda= document.querySelector("#dropdwn");
-let lista =document.querySelector("#lista");
+
 //quien va abrio cerrarlo el boton ose es el escuchador de eventos
 btn.addEventListener("click",function (e){
     busqueda.classList.toggle("hidden");
@@ -78,38 +78,86 @@ document.addEventListener("click",function (e) {
 
 });
 
-//vamos a tomar la lista con innerhtml
-lista.innerHTML = "";
-//insertar de forma dinamica
-//le damos una categoria de todo nuestro array de opciones
-stays.forEach((categoria) => {
-    lista.innerHTML += `<div  class=" h-screen  bg-gray-700 flex items-center justify-center text-xs  rounded-l-2xl shadow-2xl hover hover:text-zinc-500" >${categoria.city}</div>`;
-});
+
+
+
+function mostrarLugares(objetoArray) { //esta funcion crea una tarjeta de una estancia
+
+    
+    let lugar = objetoArray
+
+    tarjeta.innerHTML += ` 
+            <div >
+
+            <img class="rounded-3xl w-full h-60 object-cover p-4" src="${lugar.photo}" alt="${lugar.title}">
+            <div class="flex justify-between text-xs text-gray-600">
+            <div class="flex items-center gap-2 text-xs text-gray-600">
+
+             ${lugar.superHost ?
+           `  <span class="border border-black rounded-full px-2 py-1 text-[10px] font-bold">
+                SUPER HOST
+            </span>` 
+            : ""}
+             <p>
+            ${lugar.type} ${lugar.beds ? ". " + lugar.beds + " beds" : ""}
+            </p>
+
+            </div>
+            <span class="flex items-center gap-1">
+             <img src="/icons/estrella.svg" alt="star" class="w-4 h-4"> ${lugar.rating} </span>
+            </div>
+            <h2 class="text-lg font-bold"> ${lugar.title} </h2> 
+           
+            </div>
+
+        `;
+}
+// mostrarLugares(stays[0])
+//esta funcion me  muestra todas las estancias
+function mostrarTodas (array){
+    const arreglo = array 
+    arreglo.forEach((elemento)=>{
+        mostrarLugares(elemento)
+    })
+}
+mostrarTodas(stays)
+//-------------------filtraCity----------------------------------
+
+let al=document.querySelector("#al")
+let inputCiudad = document.querySelector("#lista");//input city
+let btnBuscar = document.querySelector("#btnBuscar");
+let btnAddGuest= document.querySelector("#btnAddGuest");//input guest
+ 
+//evento cuando presiono el search 
+//esta funcion filtra la busqueda de ciudad 
+function filtrarCiudad(){
+//obtiene lo que escribe el usuario
+let ciudad = inputCiudad.value.toLowerCase()
+//filtra el array
+//si la ciudad contiene lo que escribio el usuario
+//pasa el filtro tolowewcase
+let resultado = stays.filter((lugar)=> 
+lugar.city.toLowerCase().includes(ciudad)
+)
+
+tarjeta.innerHTML = ""
+console.log(resultado)
+resultado.forEach((lugar)=>{
+mostrarLugares(lugar)
+})
+
+}
+// filtrarCiudad()
+ inputCiudad.addEventListener("input",()=>{
+ filtrarCiudad() 
+ al.innerHTML=inputCiudad.value
+ }) 
 
 
 
 
-// let btnAddLocation= document.querySelector("#btnAddLocation");
 
-// inputCiudad.addEventListener("input", ()=>{
 
-//     let valorCiudad = inputCiudad.value;
-
-//     filtrarCiudad(valorCiudad);
-
-// });
-// function filtrarCiudad(ciudad){
-
-//     const resultado = stays.filter((elemento)=>{
-
-//         return elemento.city
-//         .toLowerCase()
-//         .includes(ciudad.toLowerCase());
-
-//     });
-
-//     mostrarLugares(resultado);
-// }
 
 
 
