@@ -6,65 +6,16 @@
 
 import { stays } from "./stays.js";
 const tarjeta = document.querySelector("#tarjeta");
-// let continerStays =document.querySelector("#conteinerStays")
-// function mostrarStays(staysArray){
-//     continerStays.innerHTML="";
-//     let contador=0;
-//     staysArray.forEach((estancia)=>{
-//         estancia.beds =0;
-//     })
-// }
-
-// mostrarLugares();
-// const contenedor = document.getElementById("tarjeta");
-
-
-// function mostrarLugares() {
-//     const contenedor = document.getElementById("tarjeta");
-
-//     contenedor.innerHTML = "";
-
-//     for (let i = 0; i < stays.length; i++) {
-
-//         const lugar = stays[i];
-
-//         contenedor.innerHTML += `
-//             <div >
-
-//             <img class="rounded-3xl w-full h-60 object-cover p-4" src="${lugar.photo}" alt="${lugar.title}">
-//             <div class="flex justify-between text-xs text-gray-600">
-//             <div class="flex items-center gap-2 text-xs text-gray-600">
-
-//              ${lugar.superHost ? 
-//             `<span class="border border-black rounded-full px-2 py-1 text-[10px] font-bold">
-//             SUPER HOST
-//             </span>` 
-//             : ""}
-//              <p>
-//             ${lugar.type} ${lugar.beds ? ". " + lugar.beds + " beds" : ""}
-//             </p>
-
-//             </div>
-//             <span class="flex items-center gap-1">
-//              <img src="/icons/estrella.svg" alt="star" class="w-4 h-4"> ${lugar.rating} </span>
-//             </div>
-//             <h2 class="text-lg font-bold"> ${lugar.title} </h2> 
-           
-//             </div>
-
-//         `;
-//     }
-// }
 
 
 
 
 let btn=document.querySelector("#btn");
-let busqueda= document.querySelector("#dropdwn");
+let dropdwn= document.querySelector("#dropdwn");
 
 //quien va abrio cerrarlo el boton ose es el escuchador de eventos
 btn.addEventListener("click",function (e){
-    busqueda.classList.toggle("hidden");
+    dropdwn.classList.toggle("hidden");
 
 });
 //para que se cierre si presiono en cualquier otro lugar puedo agregar un escuchador 
@@ -72,8 +23,8 @@ btn.addEventListener("click",function (e){
 document.addEventListener("click",function (e) {
     // console.log(e.target);
     //estamos preguntando en el elemento menu contiene el elemento en el que se ha hecho clic?
-    if(!busqueda.contains(e.target) && !btn.contains(e.target)) {
-        busqueda.classList.add("hidden");
+    if(!dropdwn.contains(e.target) && !btn.contains(e.target)) {
+        dropdwn.classList.add("hidden");
     }           //si se ha hecho click en el btn
 
 });
@@ -126,7 +77,7 @@ mostrarTodas(stays)
 let al=document.querySelector("#al")
 let inputCiudad = document.querySelector("#lista");//input city
 let btnBuscar = document.querySelector("#btnBuscar");
-let btnAddGuest= document.querySelector("#btnAddGuest");//input guest
+
  
 //evento cuando presiono el search 
 //esta funcion filtra la busqueda de ciudad 
@@ -141,7 +92,7 @@ lugar.city.toLowerCase().includes(ciudad)
 )
 
 tarjeta.innerHTML = ""
-console.log(resultado)
+
 resultado.forEach((lugar)=>{
 mostrarLugares(lugar)
 })
@@ -152,23 +103,86 @@ mostrarLugares(lugar)
  filtrarCiudad() 
  al.innerHTML=inputCiudad.value
  }) 
+ //--------------------click
+let btnAddGuest=document.querySelector("#btnAddGuest");
+let addGuestAC= document.querySelector("#addGuestAC");
+
+btnAddGuest.addEventListener("click",function (e){
+    addGuestAC.classList.toggle("hidden");
+    });
+/////-------------------
 
 
+//---adult
+let menosAdult =document.querySelector("#menosAdult");
+let masAdult= document.querySelector("#masAdult");
+let adultCount = document.querySelector("#adultCount"); 
+let contador = 0;
+let contadorNinos=0;
+let suma=0;
+
+masAdult.addEventListener('click', () => {
+    contador++; 
+    adultCount.textContent = contador;
+    suma=contador+contadorNinos
+    btnAddGuest.value =Number(suma);
+    
+    let ciudad=inputCiudad.value
+    let huesped=Number(btnAddGuest.value)
+   
+    if(inputCiudad.value!="" && huesped>0){
+          filtrartodo(ciudad,huesped)
+      }else {
+          filtrarCiudad()
+      }   
+  
+
+});
+menosAdult.addEventListener('click', () => {
+    contador--; 
+    adultCount.textContent = contador;
+    suma=contador+contadorNinos
+     btnAddGuest.value = Number(suma);
+      filtrartodo(inputCiudad.value,btnAddGuest.value)
+    
+});
+////----ninos---
+let menosNinos =document.querySelector("#menosNinos");
+let masNinos= document.querySelector("#masNinos");
+let childCount= document.querySelector("#childCount");
+
+masNinos.addEventListener('click', () => {
+     contadorNinos++;
+     childCount.textContent =contadorNinos; 
+     suma=contador+contadorNinos
+   btnAddGuest.value = Number(suma);
+    filtrartodo(inputCiudad.value,btnAddGuest.value)
+});
+menosNinos.addEventListener('click', () => {
+     contadorNinos--;
+     childCount.textContent = contadorNinos; 
+     suma=contador+contadorNinos
+   btnAddGuest.value = Number(suma);
+    filtrartodo(inputCiudad.value,btnAddGuest.value)
+});
+ 
+
+function filtrartodo(ccity, guest) {
+
+    tarjeta.innerHTML = ""
+    let ciudad = ccity.toLowerCase()
 
 
+    stays.forEach((obj) => {
+        if (
+            obj.city.toLowerCase().includes(ciudad) &&
+            obj.maxGuests >= guest
+        ) {
+            mostrarLugares(obj)
+        }
+    })
 
-
-
-
-
-
-
-
-
-
-
-
-
+}
 
 
 

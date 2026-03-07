@@ -5,44 +5,106 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>proyecto-final</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/utils.js"></script>
-   
   </head>
-  <body >
- <header class="w-full md:w-32 lg:w-48 items-center  p-4 md:px-12 bg-white" >
-<div class=" flex  justify-between flex-wrap w-full mb-6 md:mb-0">
-  <div class="w-40 h-18">
-  <img class="w-full" src="/icons/logo-f7862584.svg" alt="logo">
+  <body>
+    <header class="flex flex-col md:flex-row w-full  items-center p-4 md:px-12 bg-white">
+      <div class="flex justify-between flex-wrap w-full mb-6 md:mb-0">
+        <div class="">
+          <img  src="/icons/logo-f7862584.svg" alt="logo" />
+        </div>
+      </div>
+      <div id="btn" class="flex min-w-2xs ">
+        <div
+          id="al"
+          class="px-8 bg-gray-50 flex items-center text-xs hover:text-zinc-500 rounded-l-2xl"
+        >
+          add location
+        </div>
+        <div
+          class="px-8 bg-gray-50 flex items-center text-xs hover:text-zinc-500"
+        >
+          add guest
+        </div>
+
+        <div
+          class=" bg-gray-50 flex items-center justify-center rounded-r-2xl"
+        >
+          <img src="/icons/lupa.svg" alt="search " class="w-9 h-9" />
+        </div>
+      </div>
+       </div>
+
+ 
+    </header>
+    <div id="sFinland">
+      <h2 class="text-2xl font-bold flex items-center justify-between">
+        Stays in Finland
+        <span id="conteinerStays" class="text-xs font-bold text-gray-600"
+          >12+ stays</span
+        >
+      </h2>
+    </div>
+
+  <div
+      id="dropdwn"
+      class="w-full bg-back/50 hidden flex absolute items-start justify-center z-50 top-0">
+  <div class="flex fixed shadow-xl w-full max-w-4-xl ">
+  <input
+   id="lista" type="text" placeholder="add location" class="px-8 py-2 bg-gray-50 flex items-center justify-center text-xs rounded-l-2xl shadow-xl text-[#ff695e] hover hover:text-zinc-500"/>
+<div class="relative">
+<input
+   id="btnAddGuest" type="text" placeholder="add guest" class="px-8 py-2 bg-gray-50 flex items-center justify-center text-xs rounded-r-2xl shadow-xl text-[#ff695e] hover hover:text-zinc-500"/>
+<!-- <button
+id="btnAddGuest"
+class="px-8 py-2 bg-gray-50 flex items-center justify-center text-xs rounded-l-2xl shadow-2xl text-[#ff695e] hover hover:text-zinc-500"
+>
+add guest
+</button> -->
+<div id="addGuestAC" class="hidden absolute bg-white shadow-lg p-4 rounded-lg mt-2">
+<div class="mb-6">
+<p class="font-semibold">Adults</p>
+<p class="text-gray-400 text-sm">Ages 13 or above</p>
+
+<div class="flex items-center gap-4 mt-2">
+<button id="menosAdult" class="border px-3 py-1 rounded">-</button>
+<span id="adultCount">0</span>
+<button id="masAdult" class="border px-3 py-1 rounded">+</button>
 </div>
-<div id="btn" class="flex lg:justify-between ">
-  <div id="al" class="px-8 py-2 bg-gray-50 flex items-center text-xs hover:text-zinc-500  rounded-l-2xl" >add location</div>
-  <div class="px-8 py-2 bg-gray-50 flex items-center text-xs hover:text-zinc-500">add guest</div>
-  <div  class="px-8 py-2  bg-gray-50 flex items-center justify-center  rounded-r-2xl"><img src="/icons/lupa.svg" alt="search " class="w-4 h-4" ></div>
+</div>
+<div>
+<p class="font-semibold">Children</p>
+<p class="text-gray-400 text-sm">Ages 2-12</p>
+
+<div class="flex items-center gap-4 mt-2">
+<button id="menosNinos" class="border px-3 py-1 rounded">-</button>
+<span id="childCount">0</span>
+<button id="masNinos" class="border px-3 py-1 rounded">+</button>
+</div>
 </div>
 
-</header> 
-<div id="sFinland">
-<h2 class="text-2xl font-bold flex items-center justify-between ">Stays in Finland <span id="conteinerStays" class="text-xs font-bold text-gray-600">12+ stays</span></h2>
 </div>
-
-<div id="dropdwn" class="  w-full bg-back/50 hidden flex absolute items-start  justify-center z-50 top-0 "  >
-  <div class="flex bg-gray-300 shadow-xl w-full  max-w-4-xl p-6 rounded-2xl">
- <input id="lista"  type="text" placeholder="add location"  class="px-8 py-2  bg-gray-50 flex items-center justify-center text-xs  rounded-l-2xl shadow-2xl text-[#ff695e] hover hover:text-zinc-500" >
-<input id="btnAddGuest" type="text" placeholder="add guest" class="px-8 py-2  bg-gray-50 flex items-center justify-center text-xs rounded-r-2xl text-[#ff695e]  hover:text-zinc-500 ">
-<button id="btnBuscar" class="bg-red-400  text-sm text-amber-50 rounded-2xl p-2 y-3">search</button>
-
+</div>
+        <button
+          id="btnBuscar"
+          class="bg-red-400 text-sm text-amber-50 rounded-2xl p-2 y-3"
+        >
+          search
+        </button>
+ 
 </div> 
 </div>
-
-
-
-
-   <main >
-   <div id="tarjeta" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 h-full w-full">
-</div>
+      </div>
+    </div>
+    <main>
+      <div
+        id="tarjeta"
+        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 h-full w-full"
+      ></div>
+     
+      
     </main>
-
   </body>
 </html>
