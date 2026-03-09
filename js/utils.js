@@ -197,7 +197,15 @@ function filtrartodo(ccity, guest) {
 
 
 
-// const btnBuscar = document.querySelector("#btnBuscar");
+let btnBuscar = document.querySelector("#btnBuscar");
+let closeModal= document.querySelector("#closeModal");
+function toggleModal(){
+dropdwn.classList.toggle("hidden")
+}
+btnBuscar.addEventListener("click",toggleModal)
+closeModal.addEventListener("click",toggleModal)
+
+
 // btnBuscar.addEventListener("click",(e)=>{
 //     e.stopPropagation();
 // dropdwn.classList.toggle("hidden");
