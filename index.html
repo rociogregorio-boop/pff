@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="html" class="">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
@@ -9,8 +9,9 @@
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/utils.js"></script>
   </head>
-  <body>
-    <header class="flex flex-col md:flex-row w-full  items-center p-4 md:px-12 bg-white">
+  <body class=" dark:bg-[#1A1B22]">
+    <div class="w-4 h-4 absolute right-3 "><button id="btnDark" ><img src="/icons/invert_mode_icon_234515.png" alt="modeD"></button></div>
+    <header class="flex flex-col md:flex-row w-full  items-center p-4 md:px-12 bg-white dark:bg-[#22242F]">
       <div class="flex justify-between flex-wrap w-full mb-6 md:mb-0">
         <div class="">
           <img  src="/icons/logo-f7862584.svg" alt="logo" />
@@ -32,7 +33,7 @@
         <div
           class=" bg-gray-50 flex items-center justify-center rounded-r-2xl"
         >
-          <img src="/icons/lupa.svg" alt="search " class="w-9 h-9" />
+          <img src="/icons/lupa.svg" alt="search " class="w-9 h-9 " />
         </div>
       </div>
        </div>
@@ -40,9 +41,9 @@
  
     </header>
     <div id="sFinland">
-      <h2 class="text-2xl font-bold flex items-center justify-between">
+      <h2 class="text-2xl font-bold flex items-center justify-between dark:text-[#EBEFF5]">
         Stays in Finland
-        <span id="conteinerStays" class="text-xs font-bold text-gray-600"
+        <span id="conteinerStays" class="text-xs font-bold text-gray-600 dark:text-[#94A3B8]"
           >12+ stays</span
         >
       </h2>
@@ -50,19 +51,19 @@
 
   <div
       id="dropdwn"
-      class="w-full bg-back/50 hidden flex absolute items-start justify-center z-50 top-0">
-  <div class="flex fixed shadow-xl w-full max-w-4-xl ">
+      class="fixed inset-0 bg-black/50 z-50 hidden flex-col transition-all">
+  <div class="flex bg-white dark:bg-[#22242F] w-full p-6 shadow-2xl 
+              h-[75vh]           md:h-[33vh]       overflow-y-auto ">
+  
+    <div>
   <input
    id="lista" type="text" placeholder="add location" class="px-8 py-2 bg-gray-50 flex items-center justify-center text-xs rounded-l-2xl shadow-xl text-[#ff695e] hover hover:text-zinc-500"/>
+   </div>
+
 <div class="relative">
 <input
    id="btnAddGuest" type="text" placeholder="add guest" class="px-8 py-2 bg-gray-50 flex items-center justify-center text-xs rounded-r-2xl shadow-xl text-[#ff695e] hover hover:text-zinc-500"/>
-<!-- <button
-id="btnAddGuest"
-class="px-8 py-2 bg-gray-50 flex items-center justify-center text-xs rounded-l-2xl shadow-2xl text-[#ff695e] hover hover:text-zinc-500"
->
-add guest
-</button> -->
+
 <div id="addGuestAC" class="hidden absolute bg-white shadow-lg p-4 rounded-lg mt-2">
 <div class="mb-6">
 <p class="font-semibold">Adults</p>
@@ -87,17 +88,18 @@ add guest
 
 </div>
 </div>
-        <button
-          id="btnBuscar"
-          class="bg-red-400 text-sm text-amber-50 rounded-2xl p-2 y-3"
-        >
+<div>
+<button
+id="btnBuscar" class=" bg-red-400 text-sm text-amber-50 rounded-2xl  box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base  px-4 py-2.5 focus:outline-none s" >
           search
         </button>
+</div>
  
-</div> 
+</div > 
 </div>
       </div>
     </div>
+ 
     <main>
       <div
         id="tarjeta"
@@ -106,5 +108,6 @@ add guest
      
       
     </main>
+    
   </body>
 </html>

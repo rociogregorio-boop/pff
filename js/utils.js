@@ -4,7 +4,18 @@
  * desde el archivo principal para realizar varias operaciones.
  */
 
+
 import { stays } from "./stays.js";
+
+let docHtml = document.querySelector("#html")
+let btnDarck = document.querySelector("#btnDark")
+btnDarck.addEventListener("click",cambiarDarkMode) 
+function cambiarDarkMode(){
+docHtml.classList.toggle("dark")
+}
+
+
+
 const tarjeta = document.querySelector("#tarjeta");
 
 
@@ -14,7 +25,7 @@ let btn=document.querySelector("#btn");
 let dropdwn= document.querySelector("#dropdwn");
 
 //quien va abrio cerrarlo el boton ose es el escuchador de eventos
-btn.addEventListener("click",function (e){
+btn.addEventListener("click",function (){
     dropdwn.classList.toggle("hidden");
 
 });
@@ -45,7 +56,7 @@ function mostrarLugares(objetoArray) { //esta funcion crea una tarjeta de una es
             <div class="flex items-center gap-2 text-xs text-gray-600">
 
              ${lugar.superHost ?
-           `  <span class="border border-black rounded-full px-2 py-1 text-[10px] font-bold">
+           `  <span class="border border-black rounded-full px-2 py-1 text-[10px] font-bold dark:text-[#EBEFF5]">
                 SUPER HOST
             </span>` 
             : ""}
@@ -55,9 +66,9 @@ function mostrarLugares(objetoArray) { //esta funcion crea una tarjeta de una es
 
             </div>
             <span class="flex items-center gap-1">
-             <img src="/icons/estrella.svg" alt="star" class="w-4 h-4"> ${lugar.rating} </span>
+             <img src="/icons/estrella.svg" alt="star" class="w-4 h-4 "> ${lugar.rating} </span>
             </div>
-            <h2 class="text-lg font-bold"> ${lugar.title} </h2> 
+            <h2 class="text-lg font-bold dark:text-[#EBEFF5]"> ${lugar.title} </h2> 
            
             </div>
 
@@ -76,7 +87,7 @@ mostrarTodas(stays)
 
 let al=document.querySelector("#al")
 let inputCiudad = document.querySelector("#lista");//input city
-let btnBuscar = document.querySelector("#btnBuscar");
+
 
  
 //evento cuando presiono el search 
@@ -107,7 +118,7 @@ mostrarLugares(lugar)
 let btnAddGuest=document.querySelector("#btnAddGuest");
 let addGuestAC= document.querySelector("#addGuestAC");
 
-btnAddGuest.addEventListener("click",function (e){
+btnAddGuest.addEventListener("click",function (){
     addGuestAC.classList.toggle("hidden");
     });
 /////-------------------
@@ -182,10 +193,58 @@ function filtrartodo(ccity, guest) {
         }
     })
 
-}
+};
 
 
 
+// const btnBuscar = document.querySelector("#btnBuscar");
+// btnBuscar.addEventListener("click",(e)=>{
+//     e.stopPropagation();
+// dropdwn.classList.toggle("hidden");
+// });
+//     document.addEventListener("click",function (e) {
+//          console.log(e.target);
+// if(!dropdwn.contains(e.target) && !btn.contains(e.target)) {
+
+// dropdwn.classList.add("hidden");
+// }
+//     });
+
+// btn.addEventListener("click",function (e){
+//     dropdwn.classList.toggle("hidden");
+
+// });
+//para que se cierre si presiono en cualquier otro lugar puedo agregar un escuchador 
+//de eventos directamente del documento
+// document.addEventListener("click",function (e) {
+    // console.log(e.target);
+    //estamos preguntando en el elemento menu contiene el elemento en el que se ha hecho clic?
+    // if(!dropdwn.contains(e.target) && !btn.contains(e.target)) {
+    //     dropdwn.classList.add("hidden");
+    // }           //si se ha hecho click en el btn
+
+    
+// Mostrar/Ocultar el panel de invitados{}
+// const btnAddGuest = document.querySelector("#btnAddGuest");
+// const addGuestAC = document.querySelector("#addGuestAC");
+
+// btnAddGuest.addEventListener("click", (e) => {
+//     e.stopPropagation(); // Evita que se cierre al hacer clic dentro
+//     addGuestAC.classList.toggle("hidden");
+// });
+
+// // Cerrar el modal al hacer clic en el fondo oscuro
+// document.querySelector("#closeModalArea").addEventListener("click", () => {
+//     document.querySelector("#dropdwn").classList.add("hidden");
+// });
+
+// // Actualización de la suma (Tu código actual pero corregido)
+// function actualizarSuma() {
+//     let total = contador + contadorNinos;
+//     btnAddGuest.value = total > 0 ? `${total} guests` : "";
+//     // Aquí llamas a tu función de filtrado
+//     filtrartodo(document.querySelector("#lista").value, total);
+// }
 
 
 // let btnAddLocat=document.querySelector("#btnAddLocat");
